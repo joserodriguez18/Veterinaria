@@ -1,0 +1,107 @@
+@model IEnumerable<Veterinaria.Models.Owner>
+@{
+    ViewData["Title"] = "Dueños"; 
+}
+
+<div class="row">
+    <div class="col s12">
+
+        <div class="card">
+            <div class="card-content">
+
+                <div class="row valign-wrapper">
+                    <div class="col s8">
+                        <h4>Propietarios</h4>
+                    </div>
+
+                    <div class="col s4 right-align">
+                        <a
+                            class="btn modal-trigger waves-effect waves-light teal" href="#ownerModal" id="btnNewOwner">
+                            <i class="material-icons-round left">add</i>
+                            Nuevo
+                        </a>
+                    </div>
+                </div>
+
+                <table class="highlight responsive-table centered">
+                    <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>DNI</th>
+                        <th>Teléfono</th>
+                        <th>Email</th>
+                        <th>Acciones</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr id="row-@item.Id">
+                            <td>@item.Name</td>
+                            <td>@item.Dni</td>
+                            <td>@item.Phone</td>
+                            <td>@item.Email</td>
+
+                            <td>
+                                <button class="btn-small orange btn-edit"
+                                        data-id="@item.Id">
+                                    <i class="material-icons-round">edit</i>
+                                </button>
+
+                                <button class="btn-small red btn-delete"
+                                        data-id="@item.Id">
+                                    <i class="material-icons-round">delete</i>
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+<div id="ownerModal" class="modal">
+    <div class="modal-content">
+
+        <h4 id="modalTitle">Nuevo Propietario</h4>
+
+        <input type="hidden" id="ownerId">
+
+        <div class="input-field">
+            <input id="name">
+            <label for="name">Nombre</label>
+        </div>
+
+        <div class="input-field">
+            <input id="dni">
+            <label for="dni">DNI</label>
+            <span id="dniError" class="red-text"></span>
+        </div>
+
+        <div class="input-field">
+            <input id="phone">
+            <label for="phone">Teléfono</label>
+        </div>
+
+        <div class="input-field">
+            <input id="email">
+            <label for="email">Email</label>
+            <span id="emailError" class="red-text"></span>
+        </div>
+
+    </div>
+
+    <div class="modal-footer">
+        <a href="#!" class="modal-close btn grey">Cancelar</a>
+        <button class="btn teal" id="btnSaveOwner">Guardar</button>
+    </div>
+</div>
+
+@section Scripts{
+    <script src="~/js/owners.js"></script>
+}

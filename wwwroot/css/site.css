@@ -1,0 +1,32 @@
+body {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+.img-logo {
+    width: 65px;
+    height: auto;
+}
+
+/* Bordes redondeados y sombras suaves */
+.card, .card-panel, .collection {
+    border-radius: 12px !important;
+    border: none !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+}
+
+.card-panel h5 {
+    font-weight: 800;
+    margin: 10px 0 0 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.chip {
+    font-weight: 600;
+    font-size: 0.8rem;
+}

@@ -1,0 +1,151 @@
+@model IEnumerable<Veterinaria.Models.Pet>
+
+@{
+    ViewData["Title"] = "Mascotas";
+    var owners = ViewBag.Owners as List<Veterinaria.Models.Owner>;
+    var species = ViewBag.Species as List<Veterinaria.Models.Species>;
+}
+
+<div class="container">
+
+    <div class="row valign-wrapper">
+        <div class="col s6">
+            <h4>Mascotas</h4>
+        </div>
+
+        <div class="col s6 right-align">
+            <button id="btnNewPet"
+                    class="btn waves-effect waves-light blue">
+                Nueva Mascota
+            </button>
+        </div>
+    </div>
+
+    <table class="highlight responsive-table centered">
+        <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Edad</th>
+            <th>Peso</th>
+            <th>Sexo</th>
+            <th>Dueño</th>
+            <th>Especie</th>
+            <th>Raza</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+
+        <tbody id="petsTable">
+        @foreach (var item in Model)
+        {
+            <tr id="row-@item.Id">
+                <td>@item.Name</td>
+                <td>@item.Age</td>
+                <td>@item.Weight kg</td>
+                <td>@item.Sex</td>
+                <td>@item.Owner.Name</td>
+                <td>@item.Breed.Specie.Name</td>
+                <td>@item.Breed.Name</td>
+                <td>
+                    <button class="btn-small orange btn-edit"
+                            data-id="@item.Id">
+                        <i class="material-icons-round">edit</i>
+                    </button>
+
+                    <button class="btn-small red btn-delete"
+                            data-id="@item.Id">
+                        <i class="material-icons-round">delete</i>
+                    </button>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+</div>
+
+
+<div id="petModal" class="modal">
+
+    <div class="modal-content">
+
+        <h5 id="modalTitle">Nueva Mascota</h5>
+
+        <input type="hidden" id="petId"/>
+
+        <div class="row">
+
+            <div class="input-field col s12 m6">
+                <input id="name" type="text">
+                <label for="name">Nombre</label>
+            </div>
+
+            <div class="input-field col s12 m3">
+                <input id="age" type="number">
+                <label for="age">Edad</label>
+            </div>
+
+            <div class="input-field col s12 m3">
+                <input id="weight" type="number">
+                <label for="weight">Peso</label>
+            </div>
+
+            <div class="input-field col s12 m6">
+                <select id="sex">
+                    <option value="" disabled selected>Seleccione</option>
+                    <option value="Macho">Macho</option>
+                    <option value="Hembra">Hembra</option>
+                </select>
+                <label>Sexo</label>
+            </div>
+
+            <div class="input-field col s12 m6">
+                <select id="ownerId">
+                    <option value="" disabled selected>Seleccione</option>
+
+                    @foreach (var owner in owners)
+                    {
+                        <option value="@owner.Id">
+                            @owner.Name
+                        </option>
+                    }
+                </select>
+                <label>Dueño</label>
+            </div>
+
+            <div class="input-field col s12 m6">
+                <select id="speciesId">
+                    <option value="" disabled selected>Seleccione</option>
+
+                    @foreach (var sp in species)
+                    {
+                        <option value="@sp.Id">
+                            @sp.Name
+                        </option>
+                    }
+                </select>
+                <label>Especie</label>
+            </div>
+
+            <div class="input-field col s12 m6">
+                <select id="breedId">
+                    <option value="" disabled selected>Seleccione</option>
+                </select>
+                <label>Raza</label>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="modal-footer">
+        <button class="btn grey modal-close">Cancelar</button>
+        <button type="button" id="btnSavePet" class="btn blue">Guardar</button>
+    </div>
+
+</div>
+
+
+@section Scripts{
+    <script src="~/js/pets.js"></script>
+}

@@ -1,0 +1,104 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+<div class="container" style="margin-top: 30px;">
+    <!-- Encabezado -->
+    <div class="row">
+        <div class="col s12">
+            <h4 class="grey-text text-darken-2">Panel de Control <small style="font-size: 0.6em;">VetCare Pro</small></h4>
+        </div>
+    </div>
+
+    <!-- Indicadores Rápidos (KPIs) -->
+    <div class="row">
+        <!-- Mascotas Atendidas -->
+        <div class="col s12 m6 l3">
+            <div class="card-panel center hoverable">
+                <i class="material-icons-round medium teal-text">pets</i>
+                <h5>124</h5>
+                <p class="grey-text">Mascotas Activas</p>
+            </div>
+        </div>
+        <!-- Citas para Hoy -->
+        <div class="col s12 m6 l3">
+            <div class="card-panel center hoverable">
+                <i class="material-icons-round medium orange-text">event</i>
+                <h5>8</h5>
+                <p class="grey-text">Citas para Hoy</p>
+            </div>
+        </div>
+        <!-- Veterinarios Disponibles -->
+        <div class="col s12 m6 l3">
+            <div class="card-panel center hoverable">
+                <i class="material-icons-round medium blue-text">medical_services</i>
+                <h5>5</h5>
+                <p class="grey-text">Vet. Disponibles</p>
+            </div>
+        </div>
+        <!-- Alerta de Inasistencias -->
+        <div class="col s12 m6 l3">
+            <div class="card-panel center hoverable">
+                <i class="material-icons-round medium red-text">warning</i>
+                <h5>2</h5>
+                <p class="grey-text">Bloqueos (Inasistencia)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sección de Gestión Operativa -->
+    <div class="row">
+        <!-- Próximas Citas (Control de Solapamiento) -->
+        <div class="col s12 l8">
+            <div class="card">
+                <div class="card-content">
+                    <span class="card-title"><b>Agenda Próxima</b></span>
+                    <table class="highlight responsive-table">
+                        <thead>
+                            <tr>
+                                <th>Hora</th>
+                                <th>Mascota</th>
+                                <th>Veterinario</th>
+                                <th>Estado</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>09:00 AM</td>
+                                <td>Max (Canino)</td>
+                                <td>Dr. García</td>
+                                <td><span class="chip blue white-text">Programada</span></td>
+                                <td><a href="#!" class="btn-small teal"><i class="material-icons-round">edit</i></a></td>
+                            </tr>
+                            <tr>
+                                <td>10:30 AM</td>
+                                <td>Luna (Felino)</td>
+                                <td>Dra. Martínez</td>
+                                <td><span class="chip orange white-text">En Espera</span></td>
+                                <td><a href="#!" class="btn-small teal"><i class="material-icons-round">edit</i></a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Acceso Rápido a Reportes LINQ -->
+        <div class="col s12 l4">
+            <div class="collection with-header shadow">
+                <div class="collection-header"><h5>Reportes Críticos</h5></div>
+                <a href="#!" class="collection-item teal-text">Veterinario con más citas <span class="badge new" data-badge-caption="">LINQ</span></a>
+                <a href="#!" class="collection-item teal-text">Medicamentos más usados</a>
+                <a href="#!" class="collection-item red-text">Tasa de inasistencia (Alto)</a>
+                <a href="#!" class="collection-item teal-text">Historial de Mascotas</a>
+            </div>
+            
+            <!-- Botón de Acción Rápida -->
+            <div class="center-align" style="margin-top: 20px;">
+                <a class="btn-large waves-effect waves-light teal darken-2 btn-block" style="width: 100%;">
+                    <i class="material-icons-round left">add</i> Nueva Cita
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,112 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VetCare Pro - @ViewData["Title"]</title>
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap"
+    rel="stylesheet"/>
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+  <!-- Materialize CSS -->
+  <link rel="stylesheet" href="~/css/materialize.css"/>
+  <!-- SweetAlert2 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"/>
+  <!-- Site CSS (tu archivo separado) -->
+  <link rel="stylesheet" href="~/css/site.css"/>
+  @RenderSection("Styles", required: false)
+</head>
+<body>
+<main>
+  <!-- Navbar -->
+  <nav class="teal darken-1"> <!-- Cambia el color aquí -->
+    <div class="nav-wrapper container-fluid">
+      <a href="#!" class="brand-logo">
+        <img class="img-logo" src="~/logo.png">
+      </a>
+
+      <!-- Icono de hamburguesa para móvil -->
+      <a href="#" data-target="mobile-demo" class="sidenav-trigger"><i class="material-icons-round">menu</i></a>
+
+      <!-- Menú para Pantallas Grandes -->
+      <ul class="right hide-on-med-and-down">
+        <li><a href="/Owners">Dueños</a></li>
+        <li><a href="/Pets">Mascotas</a></li>
+        <li><a href="/Veterinarians">Veterinarios</a></li>
+        <li><a href="/Appoinments">Citas</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Menú Lateral (Sidenav) para Móvil -->
+  <ul class="sidenav" id="mobile-demo">
+    <li>
+      <div class="user-view">
+        <div class="background teal lighten-2"></div>
+        <span class="white-text name">VetCare Pro</span>
+        <span class="white-text email">Administración</span>
+      </div>
+    </li>
+    <li><a href="/Duenos"><i class="material-icons-round">person</i>Dueños</a></li>
+    <li><a href="/Mascotas"><i class="material-icons-round">pets</i>Mascotas</a></li>
+    <li><a href="/Veterinarios"><i class="material-icons-round">medical_services</i>Veterinarios</a></li>
+    <li><a href="/Citas"><i class="material-icons-round">event</i>Citas</a></li>
+  </ul>
+
+  @RenderBody()
+</main>
+
+<footer class="page-footer teal darken-1">
+  <div class="container">
+    <div class="row">
+      <div class="col l6 s12">
+        <h5 class="white-text">Footer Content</h5>
+        <p class="grey-text text-lighten-4">You can use rows and columns here to organize your footer content.</p>
+      </div>
+      <div class="col l4 offset-l2 s12">
+        <h5 class="white-text">Links</h5>
+        <ul>
+          <li><a class="grey-text text-lighten-3" href="#!">Link 1</a></li>
+          <li><a class="grey-text text-lighten-3" href="#!">Link 2</a></li>
+          <li><a class="grey-text text-lighten-3" href="#!">Link 3</a></li>
+          <li><a class="grey-text text-lighten-3" href="#!">Link 4</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-copyright">
+    <div class="container">
+      © 2014 Copyright Text
+      <a class="grey-text text-lighten-4 right" href="#!">More Links</a>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════
+SCRIPTS
+Orden obligatorio:
+1. Materialize  2. SweetAlert2  3. site.js  4. init inline  5. RenderSection
+═══════════════════════════════════════ -->
+<script src="~/js/materialize.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="~/js/site.js"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // Inicializa de Materialize
+    var elems = document.querySelectorAll('.sidenav');
+    var instances = M.Sidenav.init(elems);
+    M.Modal.init(document.querySelectorAll('.modal'));
+    M.updateTextFields();
+  });
+</script>
+
+@* Scripts específicos de cada vista — SIEMPRE fuera de cualquier bloque <script> *@
+@RenderSection("Scripts", required: false)
+
+</body>
+</html>
